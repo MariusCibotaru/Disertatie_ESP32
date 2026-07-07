@@ -1,0 +1,57 @@
+<!-- ===== INSTRUMENTE + TELEMETRIE ===== -->
+<section class="grid-instruments">
+  <div class="tile t-gauge">
+    <div class="tile-cap">Schema dronei</div>
+    <svg viewBox="0 0 240 250" class="svg-fit">
+      <text x="120" y="16" fill="var(--acc)" font-size="12" font-weight="bold" text-anchor="middle" font-family="Chakra Petch">FAȚĂ</text>
+      <polygon points="120,22 113,36 127,36" fill="var(--acc)"/>
+      <line x1="55" y1="55" x2="185" y2="185" stroke="#252e40" stroke-width="10" stroke-linecap="round"/>
+      <line x1="185" y1="55" x2="55" y2="185" stroke="#252e40" stroke-width="10" stroke-linecap="round"/>
+      <rect x="98" y="98" width="44" height="44" rx="10" fill="#10141d" stroke="#252e40" stroke-width="2"/>
+      <g id="motors"></g>
+    </svg>
+  </div>
+
+  <div class="tile t-gauge t-horizon">
+    <div class="tile-cap">Orizont artificial</div>
+    <svg viewBox="0 0 300 300" class="svg-fit">
+      <defs><clipPath id="adiClip"><circle cx="150" cy="150" r="130"/></clipPath></defs>
+      <g clip-path="url(#adiClip)">
+        <g id="adiRoll"><g id="adiPitch">
+          <rect x="-450" y="-1050" width="1200" height="1200" fill="#2f6ea8"/>
+          <rect x="-450" y="150" width="1200" height="1200" fill="#6d4a26"/>
+          <line x1="-450" y1="150" x2="750" y2="150" stroke="#fff" stroke-width="2"/>
+          <g id="pitchLadder"></g>
+        </g><g id="bankTicks"></g></g>
+      </g>
+      <polygon points="150,22 144,34 156,34" fill="var(--amber)"/>
+      <g stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round">
+        <line x1="108" y1="150" x2="135" y2="150"/><line x1="165" y1="150" x2="192" y2="150"/>
+        <line x1="135" y1="150" x2="135" y2="158"/><line x1="165" y1="150" x2="165" y2="158"/>
+      </g>
+      <circle cx="150" cy="150" r="4" fill="var(--amber)"/>
+      <circle cx="150" cy="150" r="130" fill="none" stroke="#1c2331" stroke-width="5"/>
+    </svg>
+  </div>
+
+  <div class="tile t-gauge">
+    <div class="tile-cap">Yaw relativ</div>
+    <svg viewBox="0 0 160 160" class="svg-fit svg-compass">
+      <circle cx="80" cy="80" r="74" fill="#0b0f16" stroke="#1c2331" stroke-width="3"/>
+      <g id="compassRose"></g>
+      <polygon points="80,8 74,22 86,22" fill="var(--amber)"/>
+      <line x1="80" y1="80" x2="80" y2="46" stroke="var(--amber)" stroke-width="2"/>
+      <circle cx="80" cy="80" r="3" fill="var(--amber)"/>
+    </svg>
+    <div class="hdg" id="hdgVal">--</div>
+  </div>
+</section>
+
+<section class="grid-readouts">
+  <div class="tile rd"><span class="rd-l">Roll</span><b class="rd-v" id="rollN">--</b></div>
+  <div class="tile rd"><span class="rd-l">Pitch</span><b class="rd-v" id="pitchN">--</b></div>
+  <div class="tile rd"><span class="rd-l">Yaw</span><b class="rd-v" id="yawN">--</b></div>
+  <div class="tile rd"><span class="rd-l">Bază</span><b class="rd-v" id="baseDisp">--</b></div>
+  <div class="tile rd"><span class="rd-l">Vib R</span><b class="rd-v" id="vibRDisp">--</b></div>
+  <div class="tile rd"><span class="rd-l">Vib P</span><b class="rd-v" id="vibPDisp">--</b></div>
+</section>

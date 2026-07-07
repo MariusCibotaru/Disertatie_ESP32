@@ -1,0 +1,53 @@
+<section id="tab-verificare" class="panel hidden">
+  <div class="cards-2">
+
+    <div class="tile card">
+      <div class="card-h"><span class="card-t">Calibrare IMU</span><span id="imuStatus" class="pill off">necalibrat</span></div>
+      <p class="card-d">Drona pe suprafață <b>orizontală, staționară</b>. Nu o atinge ~3 secunde după apăsare. Se salvează în memorie.</p>
+      <div class="card-a">
+        <button class="ok" onclick="calibrateIMU()">Calibrează IMU</button>
+        <button class="bad" onclick="resetIMU()">Reset</button>
+      </div>
+    </div>
+
+    <div class="tile card">
+      <div class="card-h"><span class="card-t">Calibrare ESC</span><span id="calStatus" class="pill off">necalibrat</span></div>
+      <p class="card-d"><b>Fără elice!</b> MAX → conectează bateria → beep → MIN. Sau <b>Salvează</b> dacă ESC-urile sunt deja calibrate.</p>
+      <div class="card-a">
+        <button class="gray" onclick="cmd('cal_max')">MAX</button>
+        <button class="gray" onclick="cmd('cal_min')">MIN</button>
+        <button class="ok" onclick="forceCalibrate()">Salvează</button>
+        <button class="bad" onclick="resetCalibration()">Reset</button>
+      </div>
+    </div>
+
+    <div class="tile card">
+      <div class="card-h"><span class="card-t">Armare</span><span id="armStateLabel" class="pill off">dezarmat</span></div>
+      <p class="card-d" id="armHint">ARM se activează după calibrarea ESC și IMU.</p>
+      <div class="card-a">
+        <button id="btnArm" class="ok" onclick="cmd('arm')" disabled>ARM</button>
+        <button class="gray" onclick="cmd('disarm')">DISARM</button>
+        <button class="bad" onclick="stopAll()">STOP</button>
+      </div>
+    </div>
+
+    <div class="tile card">
+      <div class="card-h"><span class="card-t">Test motoare</span><span id="thVal" class="pill mono">0%</span></div>
+      <p class="card-d">Selectează ținta, apoi ridică throttle. Țintă: <b id="selName">—</b></p>
+      <input type="range" id="throttle" min="0" max="100" value="0" oninput="sendThrottle(this.value)" disabled>
+      <div class="motor-grid">
+        <button class="tgt" data-idx="0">FL</button>
+        <button class="tgt" data-idx="1">FR</button>
+        <button class="tgt" data-idx="2">RL</button>
+        <button class="tgt" data-idx="3">RR</button>
+      </div>
+      <div class="motor-groups">
+        <button class="tgt" data-idx="0,1,2,3">Toate</button>
+        <button class="tgt" data-idx="0,1">Față</button>
+        <button class="tgt" data-idx="2,3">Spate</button>
+        <button class="bad" onclick="zeroSel()">Oprește</button>
+      </div>
+    </div>
+
+  </div>
+</section>

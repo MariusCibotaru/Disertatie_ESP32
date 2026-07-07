@@ -1,0 +1,24 @@
+<section id="tab-reglaj" class="panel hidden">
+
+  <div class="tile card limits-card">
+    <div class="card-h">
+      <span class="card-t">Limite de testare</span>
+      <span class="pill mono" id="limSummary">—</span>
+    </div>
+    <div class="lim-grid" id="limGrid"></div>
+    <p class="card-d">Plafon = cap dur pe fiecare motor. Gain = forța stabilizării (bring-up: pornește mic). Dif. max = corecția per motor ca % din gazul peste minim. Ralanti = motoarele nu coboară sub acest %.</p>
+  </div>
+
+  <div class="tune-bar">
+    <label class="linklab"><input type="checkbox" id="linkRP" checked onchange="toggleLink()"> Roll ↔ Pitch sincronizat</label>
+    <div class="tune-actions">
+      <button class="ok" onclick="applyAllTune()">Aplică toate</button>
+      <button class="gray" onclick="resetTuneDefaults()">Default</button>
+      <button class="ok save" onclick="saveTune()">Salvează în flash</button>
+    </div>
+  </div>
+
+  <div id="pidCards" class="pid-grid"></div>
+
+  <div class="tile pid-log" id="tuneLog">Reglează întâi bucla de rată (P → D → I), apoi unghiul.</div>
+</section>

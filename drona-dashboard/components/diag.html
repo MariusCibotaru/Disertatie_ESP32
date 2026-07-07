@@ -1,0 +1,42 @@
+<section id="tab-diag" class="panel hidden">
+  <div class="tile diag-bar">
+    <div class="diag-g diag-g-rec">
+      <button id="recBtn" class="ok" onclick="toggleRec()">● REC</button>
+      <span class="diag-stat" id="recStat">0 probe · 0.0s</span>
+      <button class="gray" onclick="downloadCSV()">CSV</button>
+      <button class="bad" onclick="clearRec()">Șterge</button>
+    </div>
+    <div class="diag-g diag-g-chart">
+      <span class="diag-l">Grafic</span>
+      <div class="seg">
+        <button class="segbtn axch active" data-ax="pitch" onclick="setDiagAxis('pitch')">Pitch</button>
+        <button class="segbtn axch" data-ax="roll" onclick="setDiagAxis('roll')">Roll</button>
+      </div>
+      <button id="benchBtn" class="gray" onclick="toggleBench()">Bench: OFF</button>
+    </div>
+    <div class="diag-g diag-g-axes">
+      <span class="diag-l">Axe active</span>
+      <div class="seg">
+        <button class="segbtn axen active" data-ax="r" onclick="toggleAxisEn('r')">R</button>
+        <button class="segbtn axen active" data-ax="p" onclick="toggleAxisEn('p')">P</button>
+        <button class="segbtn axen active" data-ax="y" onclick="toggleAxisEn('y')">Y</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-dr">
+    <div class="tile dr"><span>Unghi</span><b id="drAng">--</b></div>
+    <div class="tile dr"><span>Comandă</span><b id="drCmd">--</b></div>
+    <div class="tile dr"><span>Rată gyro</span><b id="drRate">--</b></div>
+    <div class="tile dr"><span>Rată dorită</span><b id="drDes">--</b></div>
+    <div class="tile dr"><span>Ieșire</span><b id="drOut">--</b></div>
+    <div class="tile dr"><span>P</span><b id="drP">--</b></div>
+    <div class="tile dr"><span>I</span><b id="drI">--</b></div>
+    <div class="tile dr"><span>D</span><b id="drD">--</b></div>
+  </div>
+
+  <div class="tile chart-wrap"><div class="chart-t">Unghi — comandă vs estimat</div><canvas id="chartAngle" class="diagchart"></canvas></div>
+  <div class="tile chart-wrap"><div class="chart-t">Bucla de rată — dorită / gyro / ieșire</div><canvas id="chartRate" class="diagchart"></canvas></div>
+  <div class="tile chart-wrap"><div class="chart-t">Vibrație IMU</div><canvas id="chartVib" class="diagchart"></canvas></div>
+  <div class="tile chart-wrap"><div class="chart-t">Putere motoare %</div><canvas id="chartMot" class="diagchart"></canvas></div>
+</section>

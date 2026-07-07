@@ -1,0 +1,51 @@
+/* diag: recorder, charts, axis toggles */
+/* ---------- DIAGNOSTIC ---------- */
+#tab-diag.panel{overflow-y:auto;gap:9px}
+.diag-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:9px 14px;flex:0 0 auto}
+.diag-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diag-l{font-family:var(--f-ui);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.diag-stat{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);min-width:110px}
+#recBtn{min-width:88px}
+.seg{display:flex;gap:3px;background:#0a0e15;border:1px solid var(--line);border-radius:9px;padding:3px}
+.segbtn{min-height:28px;padding:0 13px;font-size:11px;background:transparent;border:0;border-radius:6px;color:var(--muted)}
+.segbtn:hover{color:var(--txt);filter:none}
+.segbtn.active{background:var(--acc);color:#fff}
+#benchBtn.active{background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.45);color:var(--amber)}
+.grid-dr{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;flex:0 0 auto}
+.dr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px}
+.dr span{font-family:var(--f-ui);font-size:8.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.dr b{font-family:var(--f-mono);font-size:13.5px;color:var(--acc2)}
+.chart-wrap{padding:8px 10px;flex:0 0 auto}
+.chart-t{font-family:var(--f-ui);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.diagchart{width:100%;height:140px;display:block}
+
+@media (max-width:840px){
+  .diag-bar{flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px}
+  .diag-g{
+    display:flex;align-items:center;gap:6px;flex-wrap:nowrap;width:100%;
+  }
+
+  /* — строка REC: кнопка + счётчик (растягивается) + CSV + Șterge — */
+  .diag-g-rec #recBtn{flex:0 0 auto;min-width:0;padding:0 12px;min-height:32px;font-size:11.5px}
+  .diag-g-rec .diag-stat{flex:1 1 auto;min-width:0;text-align:center;font-size:10.5px}
+  .diag-g-rec .gray,.diag-g-rec .bad{flex:0 0 auto;min-height:32px;padding:0 10px;font-size:11px}
+
+  /* — строка Grafic: лейбл + сегмент (растягивается) + Bench — */
+  .diag-g-chart{flex-wrap:wrap}
+  .diag-g-chart .diag-l{flex:0 0 auto}
+  .diag-g-chart .seg{flex:1 1 auto;min-width:0}
+  .diag-g-chart .seg .segbtn{flex:1;min-height:26px;padding:0;font-size:10.5px}
+  .diag-g-chart #benchBtn{flex:1 1 100%;min-height:30px;font-size:10.5px;order:3}
+
+  /* — строка Axe active: лейбл + сегмент на всю ширину — */
+  .diag-g-axes .diag-l{flex:0 0 auto}
+  .diag-g-axes .seg{flex:1 1 auto}
+  .diag-g-axes .seg .segbtn{flex:1;min-height:28px;font-size:11px}
+
+  .grid-dr{grid-template-columns:repeat(4,1fr)}
+  .diagchart{height:115px}
+}
+
+@media (max-width:370px){
+  .grid-dr{grid-template-columns:repeat(3,1fr)}
+}

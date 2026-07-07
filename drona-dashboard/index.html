@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Drona · Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/instruments.css">
+<link rel="stylesheet" href="css/control.css">
+<link rel="stylesheet" href="css/verificare.css">
+<link rel="stylesheet" href="css/reglaj.css">
+<link rel="stylesheet" href="css/diag.css">
+<script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+</head>
+<body>
+
+<div data-component="navbar"></div>
+<div data-component="instruments"></div>
+
+<main class="content">
+  <div data-component="control"></div>
+  <div data-component="verificare"></div>
+  <div data-component="reglaj"></div>
+  <div data-component="diag"></div>
+</main>
+
+<div id="log" class="hidden"></div>
+<div id="baseVal" style="display:none">0%</div>
+
+<script src="js/core.js"></script>
+<script src="js/instruments.js"></script>
+<script src="js/control.js"></script>
+<script src="js/verificare.js"></script>
+<script src="js/reglaj.js"></script>
+<script src="js/diag.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!-- ===== NAVBAR: header + config + annunciator rail + bottom nav ===== -->
+<header class="hdr">
+  <div class="brand"><span class="brand-dot"></span><span class="brand-name">DRONA<b>·CTRL</b></span></div>
+  <nav class="tabs" id="deskTabs">
+    <button class="tab active" data-tab="control">Control</button>
+    <button class="tab" data-tab="verificare">Verificare</button>
+    <button class="tab" data-tab="reglaj">Reglaj</button>
+    <button class="tab" data-tab="diag">Diagnostic</button>
+  </nav>
+  <div class="hdr-right">
+    <div class="hstat" id="hstLink" title="MQTT broker"><span class="hdot"></span>LINK</div>
+    <div class="hstat" id="hstDrone" title="Dronă"><span class="hdot"></span>DRN</div>
+    <button id="btnArmNav" class="armbtn" onclick="cmd('arm')" disabled>
+      <span class="armled"></span><span id="armNavLbl">ARM</span>
+    </button>
+    <button id="btnConfig" class="iconbtn" onclick="toggleConfig()" title="Conexiune">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="config" class="config hidden">
+  <div class="cfg-row">
+    <select id="netSel" onchange="onNetSelect()" aria-label="Rețea">
+      <option value="ws://192.168.1.172:8083">🏠 TP-Link_13E0 — casă</option>
+      <option value="ws://172.20.10.4:8083">📱 DronaHotspot — telefon</option>
+      <option value="__custom">✏️ Altă adresă…</option>
+    </select>
+    <div class="hstat cfg-net" id="hstNet" title="Rețeaua raportată de dronă">
+      <span class="hdot"></span><span id="netName">—</span>
+    </div>
+  </div>
+  <div class="cfg-row">
+    <input id="broker" value="ws://192.168.1.172:8083" placeholder="ws://adresă:port">
+    <button id="btnConnect" onclick="toggleConnect()">Conectează</button>
+  </div>
+</div>
+
+<div class="rail-cells">
+  <button id="btnStopNav" class="railstop" onclick="emergencyStop()" title="STOP de urgență (SPAȚIU)">■ STOP</button>
+  <div class="ann" id="annImu"><span class="ann-l">IMU</span><span class="ann-v" id="annImuV">—</span></div>
+  <div class="ann" id="annEsc"><span class="ann-l">ESC</span><span class="ann-v" id="annEscV">—</span></div>
+  <div class="ann" id="annArm"><span class="ann-l">ARM</span><span class="ann-v" id="annArmV">—</span></div>
+  <div class="ann" id="annMode"><span class="ann-l">MOD</span><span class="ann-v" id="annModeV">—</span></div>
+  <div class="ann dim" id="annBase"><span class="ann-l">BAZĂ</span><span class="ann-v" id="annBaseV">0%</span></div>
+  <div class="ann dim" id="annLim"><span class="ann-l">LIMITE</span><span class="ann-v" id="annLimV">—</span></div>
+</div>
+
+<nav class="bnav" id="bnav">
+  <button class="bnav-btn active" data-tab="control"><span class="bi">🎮</span>Control</button>
+  <button class="bnav-btn" data-tab="verificare"><span class="bi">🔧</span>Verif.</button>
+  <button class="bnav-btn" data-tab="reglaj"><span class="bi">🎛️</span>Reglaj</button>
+  <button class="bnav-btn" data-tab="diag"><span class="bi">📈</span>Diag</button>
+</nav>

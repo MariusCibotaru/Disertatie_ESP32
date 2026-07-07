@@ -1,0 +1,81 @@
+/* instruments: gauges + readouts strip */
+/* ---------- instruments (scale with viewport height on desktop) ---------- */
+.grid-instruments{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;flex:0 0 auto}
+.t-gauge{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8px 12px;gap:3px}
+.tile-cap{font-family:var(--f-ui);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);align-self:flex-start}
+.svg-fit{height:min(22vh,215px);width:auto;max-width:100%}
+.t-horizon .svg-fit{height:min(23vh,225px)}
+.svg-compass{height:min(17vh,160px)}
+.hdg{font-family:var(--f-mono);font-size:18px;font-weight:700;color:var(--acc2);line-height:1}
+
+/* ---------- readouts ---------- */
+.grid-readouts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex:0 0 auto}
+.rd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 6px}
+.rd-l{font-family:var(--f-ui);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rd-v{font-family:var(--f-mono);font-size:18px;font-weight:700}
+
+.prop{transform-box:fill-box;transform-origin:center}
+.prop.spin{animation:spin .3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mring{transition:stroke-dashoffset .18s linear,stroke .18s linear}
+
+@media (max-width:840px){
+  /* три прибора → ОДИН блок: горизонт по центру, дрон+компас в нижних углах */
+  .grid-instruments{
+    position:relative;display:flex;justify-content:center;align-items:center;
+    grid-template-columns:none;gap:0;
+    background:linear-gradient(180deg,var(--tile),var(--tile2));
+    border:1px solid var(--line);border-radius:var(--r);
+    padding:6px;overflow:hidden;
+  }
+  /* снимаем индивидуальные тайлы с приборов */
+  .grid-instruments > .t-gauge{background:transparent;border:0;padding:0;order:0}
+  .tile-cap{display:none}
+
+  /* горизонт = центр, задаёт высоту блока */
+  .t-horizon{position:relative;z-index:1}
+  .t-horizon .svg-fit{width:min(46vw,185px);height:auto;max-width:none}
+
+  /* дрон — нижний левый угол */
+  .grid-instruments > .t-gauge:nth-child(1){
+    position:absolute;left:4px;bottom:4px;z-index:2;
+  }
+  .grid-instruments > .t-gauge:nth-child(1) .svg-fit{
+    width:min(26vw,100px);height:auto;max-width:none;
+  }
+
+  /* компас — нижний правый угол (+ его цифра heading) */
+  .grid-instruments > .t-gauge:nth-child(3){
+    position:absolute;right:4px;bottom:4px;z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:0;
+  }
+  .grid-instruments > .t-gauge:nth-child(3) .svg-compass{
+    width:min(24vw,94px);height:auto;max-width:none;
+  }
+  .hdg{font-size:11px}
+
+  /* readouts: тонкая строка из 6 */
+  .grid-readouts{grid-template-columns:repeat(6,1fr);gap:4px}
+  .rd{padding:4px 2px;gap:1px}
+  .rd-l{font-size:7px;letter-spacing:.05em}
+  .rd-v{font-size:11.5px}
+}
+
+@media (max-width:370px){
+  .t-horizon .svg-fit{width:min(44vw,165px)}
+  .grid-instruments > .t-gauge:nth-child(1) .svg-fit{width:min(25vw,90px)}
+  .grid-instruments > .t-gauge:nth-child(3) .svg-compass{width:min(23vw,84px)}
+  .grid-readouts{grid-template-columns:repeat(3,1fr);gap:4px}
+}
+
+@media (max-width:920px) and (orientation:landscape) and (max-height:560px){
+  /* в лендскейпе места по ширине много — вернём в ряд, без наложений */
+  .grid-instruments{display:grid;grid-template-columns:repeat(3,1fr);
+    padding:6px;overflow:visible}
+  .grid-instruments > .t-gauge{position:static!important}
+  .t-horizon{grid-column:auto;order:0}
+  .grid-instruments > .t-gauge .svg-fit,
+  .t-horizon .svg-fit{width:auto;max-width:100px}
+  .svg-compass{max-width:84px}
+  .grid-readouts{grid-template-columns:repeat(6,1fr)}
+}

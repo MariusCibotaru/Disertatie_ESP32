@@ -1,0 +1,67 @@
+<section id="tab-control" class="panel">
+  <div id="ctrlLock" class="lockmsg">
+    <input type="checkbox" id="lockToggle" class="lock-toggle" hidden>
+    <label for="lockToggle" class="lock-badge" aria-label="Info armare">⚠</label>
+    <span class="lock-text">Drona nu e armată. Mergi la <b>Verificare</b> → calibrează → ARM.</span>
+  </div>
+  <div id="ctrlBody" class="ctrl-disabled">
+
+    <div class="ctrl-grid">
+      <div class="throttle-col">
+        <label class="col-l">Ridicare <span class="keyhint"><kbd>↑</kbd><kbd>↓</kbd></span></label>
+        <div class="vslider-track" id="vslWrap">
+          <div class="vslider-rail">
+            <div class="vslider-fill" id="vsliderFill"></div>
+          </div>
+          <div class="vslider-thumb" id="vslThumb"></div>
+        </div>
+        <span class="vslider-pct" id="vsliderPct">0%</span>
+      </div>
+
+      <div class="dpad">
+        <button class="dir" data-axis="pitch" data-val="1" style="grid-area:up"><kbd>W</kbd><span class="ar">▲</span><small>Înainte</small></button>
+        <button class="dir" data-axis="roll" data-val="-1" style="grid-area:left"><kbd>A</kbd><span class="ar">◄</span><small>Stânga</small></button>
+        <button class="dstop" onclick="emergencyStop()">STOP</button>
+        <button class="dir" data-axis="roll" data-val="1" style="grid-area:right"><kbd>D</kbd><span class="ar">►</span><small>Dreapta</small></button>
+        <button class="dir" data-axis="pitch" data-val="-1" style="grid-area:down"><kbd>S</kbd><span class="ar">▼</span><small>Înapoi</small></button>
+      </div>
+
+      <div class="yaw-col">
+        <label class="col-l">Rotire</label>
+        <button class="dir yawbtn" data-axis="yaw" data-val="-1"><kbd>Q</kbd><span class="ar">⟲</span></button>
+        <button class="dir yawbtn" data-axis="yaw" data-val="1"><kbd>E</kbd><span class="ar">⟳</span></button>
+        <button class="ghost" onclick="flyCenter()">Centrează</button>
+      </div>
+    </div>
+
+    <!-- mobile -->
+    <div class="mobile-ctrl">
+      <div class="tile mob-throttle">
+        <div class="mob-th-hdr"><span class="col-l">Ridicare</span><span class="mob-tval" id="mobThrottleVal">0%</span></div>
+
+        <div class="hsl" id="hslWrap">
+          <div class="hsl-track">
+            <div class="hsl-fill" id="hslFill"></div>
+          </div>
+          <div class="hsl-thumb" id="hslThumb"></div>
+        </div>
+
+        <div class="mob-th-rng"><span>0%</span><span>50%</span></div>
+      </div>
+
+      <div class="mob-dpad">
+        <button class="dir mob-yaw" data-axis="yaw" data-val="-1"><span class="ar">⟲</span><small>yaw</small></button>
+        <button class="dir" data-axis="pitch" data-val="1"><span class="ar">▲</span><small>înainte</small></button>
+        <button class="dir mob-yaw" data-axis="yaw" data-val="1"><span class="ar">⟳</span><small>yaw</small></button>
+        <button class="dir" data-axis="roll" data-val="-1"><span class="ar">◄</span><small>stânga</small></button>
+        <button class="dstop" onclick="emergencyStop()">STOP</button>
+        <button class="dir" data-axis="roll" data-val="1"><span class="ar">►</span><small>dreapta</small></button>
+        <button class="dir ghostpad" onclick="flyCenter()"><span class="ar">◎</span><small>centru</small></button>
+        <button class="dir" data-axis="pitch" data-val="-1"><span class="ar">▼</span><small>înapoi</small></button>
+        <button class="dir ghostpad" onclick="flyCenter()"><span class="ar">◎</span><small>centru</small></button>
+      </div>
+    </div>
+
+    <p class="note keylegend"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> direcție · <kbd>↑</kbd><kbd>↓</kbd> înălțime · <kbd>Q</kbd><kbd>E</kbd> rotire · <kbd>SPAȚIU</kbd> STOP de urgență. Ține apăsat — la eliberare revine la centru.</p>
+  </div>
+</section>
